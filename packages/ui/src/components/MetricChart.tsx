@@ -38,6 +38,12 @@ type HoverState =
 const PADDING = { top: 14, right: 16, bottom: 38, left: 54 } as const;
 const DEFAULT_WIDTH = 640;
 
+function defaultFormatAxisValue(value: number): string {
+  if (Math.abs(value) >= 1000) return value.toFixed(0);
+  if (Math.abs(value) >= 10) return value.toFixed(1);
+  return value.toFixed(2);
+}
+
 function defaultFormatValue(value: number): string {
   if (Math.abs(value) >= 1000) return value.toFixed(0);
   if (Math.abs(value) >= 10) return value.toFixed(2);
@@ -238,7 +244,7 @@ export function MetricChart({
       : [];
 
   return (
-    <div ref={containerRef} className={cn("w-full select-none", className)}>
+    <div ref={containerRef} className={cn("min-w-0 w-full select-none", className)}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Metric series legend">
           {preparedSeries.map((s) => {
@@ -283,7 +289,7 @@ export function MetricChart({
           aria-label={ariaLabel}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setHover({ mode: "idle" })}
-          className="block overflow-visible"
+          className="block overflow-hidden"
         >
           {/* Horizontal gridlines and Y ticks */}
           {domain.yTicks.map((tick) => {
@@ -307,7 +313,9 @@ export function MetricChart({
                   fontSize={10}
                   fontFamily="var(--rv-font-mono)"
                 >
-                  {formatValue(tick)}
+                  {formatValue === defaultFormatValue
+                    ? defaultFormatAxisValue(tick)
+                    : formatValue(tick)}
                 </text>
               </g>
             );

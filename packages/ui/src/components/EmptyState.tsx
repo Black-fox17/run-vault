@@ -7,7 +7,7 @@ export interface EmptyStateProps {
   description?: string;
   action?: ReactNode;
   compact?: boolean;
-  className?: string;
+  className?: string | undefined;
 }
 
 export function EmptyState({

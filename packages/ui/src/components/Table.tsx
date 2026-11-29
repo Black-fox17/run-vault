@@ -119,7 +119,7 @@ export function TableCell({
     <td
       className={cn(
         "px-3.5 py-2.5 align-middle",
-        mono && "font-mono rv-tabular",
+        mono && "font-mono rv-tabular whitespace-nowrap",
         align === "right" && "text-right",
         align === "center" && "text-center",
         className

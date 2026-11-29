@@ -30,7 +30,7 @@ export function Skeleton({
 export interface LoadingStateProps {
   label?: string;
   compact?: boolean;
-  className?: string;
+  className?: string | undefined;
 }
 
 export function LoadingState({

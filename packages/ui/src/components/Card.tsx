@@ -14,7 +14,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-lg border border-rv-border bg-rv-surface text-rv-fg shadow-[var(--rv-shadow-sm)]",
+        "min-w-0 rounded-lg border border-rv-border bg-rv-surface text-rv-fg shadow-[var(--rv-shadow-sm)]",
         padding === "sm" && "p-3",
         padding === "md" && "p-4",
         className
