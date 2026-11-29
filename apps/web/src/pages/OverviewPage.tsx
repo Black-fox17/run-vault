@@ -34,6 +34,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { DemoBanner } from "../components/DemoBanner";
 import { PageContainer, PageHeader } from "../components/PageLayout";
 import type { DashboardDataProvider } from "../data/repository";
@@ -260,9 +261,12 @@ export function OverviewPage({ provider }: OverviewPageProps) {
                     <TableRow key={run.id}>
                       <TableCell>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-medium text-rv-fg">
+                          <Link
+                            to={`/runs/${run.id}`}
+                            className="font-mono font-medium text-rv-fg hover:underline"
+                          >
                             {run.name}
-                          </span>
+                          </Link>
                           {run.recoveredFromFallback && (
                             <Badge variant="warning">
                               <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />
@@ -272,7 +276,12 @@ export function OverviewPage({ provider }: OverviewPageProps) {
                         </div>
                       </TableCell>
                       <TableCell mono className="text-rv-fg-muted">
-                        {run.experimentName}
+                        <Link
+                          to={`/experiments/${run.experimentId}`}
+                          className="hover:text-rv-fg hover:underline"
+                        >
+                          {run.experimentName}
+                        </Link>
                       </TableCell>
                       <TableCell>
                         <StatusBadge status={run.status} />

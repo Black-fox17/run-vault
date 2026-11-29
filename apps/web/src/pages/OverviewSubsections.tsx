@@ -24,6 +24,7 @@ import {
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   formatBytes,
   formatStorageKindLabel,
@@ -240,9 +241,12 @@ export function ExperimentActivityPanel({
             className="flex flex-col gap-1.5 px-4 py-3 transition-colors hover:bg-rv-surface-subtle/50"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="truncate font-mono text-xs font-semibold text-rv-fg">
+              <Link
+                to={`/experiments/${exp.id}`}
+                className="truncate font-mono text-xs font-semibold text-rv-fg hover:underline"
+              >
                 {exp.name}
-              </span>
+              </Link>
               <span className="font-mono text-xs font-medium rv-tabular text-rv-fg">
                 {exp.bestMetricName}: {exp.bestMetricValue.toFixed(4)}
               </span>

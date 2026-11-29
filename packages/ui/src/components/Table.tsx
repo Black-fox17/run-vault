@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type {
   HTMLAttributes,
   TableHTMLAttributes,
@@ -77,19 +78,35 @@ export function TableRow({ className, children, ...rest }: TableRowProps) {
   );
 }
 
+export type SortDirection = "asc" | "desc" | "none";
+
 export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
   align?: "left" | "right" | "center";
+  sortDirection?: SortDirection;
+  onSort?: () => void;
 }
 
 export function TableHead({
   align = "left",
+  sortDirection,
+  onSort,
   className,
   children,
   ...rest
 }: TableHeadProps) {
+  const ariaSort =
+    sortDirection === "asc"
+      ? "ascending"
+      : sortDirection === "desc"
+        ? "descending"
+        : sortDirection === "none"
+          ? "none"
+          : undefined;
+
   return (
     <th
       scope="col"
+      aria-sort={ariaSort}
       className={cn(
         "px-3.5 py-2.5 font-medium whitespace-nowrap",
         align === "right" && "text-right",
@@ -98,7 +115,27 @@ export function TableHead({
       )}
       {...rest}
     >
-      {children}
+      {onSort ? (
+        <button
+          type="button"
+          onClick={onSort}
+          className={cn(
+            "inline-flex items-center gap-1 uppercase tracking-wider transition-colors hover:text-rv-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rv-ring rounded",
+            align === "right" && "flex-row-reverse"
+          )}
+        >
+          <span>{children}</span>
+          {sortDirection === "asc" ? (
+            <ArrowUp className="h-3 w-3 shrink-0 text-rv-fg" aria-hidden="true" />
+          ) : sortDirection === "desc" ? (
+            <ArrowDown className="h-3 w-3 shrink-0 text-rv-fg" aria-hidden="true" />
+          ) : (
+            <ArrowUpDown className="h-3 w-3 shrink-0 opacity-50" aria-hidden="true" />
+          )}
+        </button>
+      ) : (
+        children
+      )}
     </th>
   );
 }

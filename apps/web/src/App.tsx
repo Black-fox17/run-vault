@@ -1,11 +1,16 @@
-import { Activity, Database, FlaskConical, Settings } from "lucide-react";
+import { Database, Settings } from "lucide-react";
 import { Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { defaultDemoProvider } from "./data/demoProvider";
 import type { DashboardDataProvider } from "./data/repository";
+import { ExperimentDetailPage } from "./pages/ExperimentDetailPage";
+import { ExperimentsPage } from "./pages/ExperimentsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OverviewPage } from "./pages/OverviewPage";
+import { RunComparisonPage } from "./pages/RunComparisonPage";
+import { RunDetailPage } from "./pages/RunDetailPage";
+import { RunsPage } from "./pages/RunsPage";
 import { SectionPlaceholderPage } from "./pages/SectionPlaceholderPage";
 
 export interface AppProps {
@@ -20,37 +25,20 @@ export function App({ provider = defaultDemoProvider }: AppProps) {
           <Route index element={<OverviewPage provider={provider} />} />
           <Route
             path="experiments"
-            element={
-              <SectionPlaceholderPage
-                title="Experiments"
-                description="Browse experiment groups, tags, and cross-run metric comparisons."
-                plannedPhase="Phase 5.2"
-                icon={<FlaskConical className="h-4 w-4" />}
-                plannedCapabilities={[
-                  "Experiment directory with tag & metric filtering",
-                  "Side-by-side hyperparameter diffing",
-                  "Best-run leaderboards per experiment",
-                  "Experiment metadata and description inspection",
-                ]}
-              />
-            }
+            element={<ExperimentsPage provider={provider} />}
           />
           <Route
-            path="runs"
-            element={
-              <SectionPlaceholderPage
-                title="Runs"
-                description="Inspect individual training runs, full metric curves, parameters, and stack traces."
-                plannedPhase="Phase 5.2"
-                icon={<Activity className="h-4 w-4" />}
-                plannedCapabilities={[
-                  "Multi-run metric overlay & smoothing controls",
-                  "Immutable parameter & tag inspector",
-                  "Run lifecycle timeline and error traceback viewer",
-                  "Per-run checkpoint commit history",
-                ]}
-              />
-            }
+            path="experiments/:experimentId"
+            element={<ExperimentDetailPage provider={provider} />}
+          />
+          <Route
+            path="experiments/:experimentId/compare"
+            element={<RunComparisonPage provider={provider} />}
+          />
+          <Route path="runs" element={<RunsPage provider={provider} />} />
+          <Route
+            path="runs/:runId"
+            element={<RunDetailPage provider={provider} />}
           />
           <Route
             path="checkpoints"

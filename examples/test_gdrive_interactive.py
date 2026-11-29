@@ -18,7 +18,7 @@ from pathlib import Path
 from tests.test_gdrive import FakeDriveService
 
 import runvault
-from runvault.core.workspace import Workspace
+from runvault.core.workspace import Workspace    
 from runvault.integrations.gdrive import (
     GoogleDriveStorageProvider,
     check_gdrive_dependencies,

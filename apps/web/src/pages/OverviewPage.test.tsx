@@ -1,5 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { DEMO_OVERVIEW_SNAPSHOT } from "../data/demoFixture";
 import { DemoDashboardDataProvider } from "../data/demoProvider";
@@ -27,7 +28,11 @@ const EMPTY_SNAPSHOT: OverviewSnapshot = {
 describe("OverviewPage data states and interactions", () => {
   it("renders KPI summaries, metric charts, runs filter, checkpoints, and storage status", async () => {
     const user = userEvent.setup();
-    render(<OverviewPage provider={new DemoDashboardDataProvider()} />);
+    render(
+      <MemoryRouter>
+        <OverviewPage provider={new DemoDashboardDataProvider()} />
+      </MemoryRouter>
+    );
 
     await waitFor(() => {
       expect(screen.getByText("Total Experiments")).toBeInTheDocument();
@@ -51,7 +56,9 @@ describe("OverviewPage data states and interactions", () => {
 
   it("renders loading state while provider resolves", async () => {
     render(
-      <OverviewPage provider={new DemoDashboardDataProvider({ delayMs: 60 })} />
+      <MemoryRouter>
+        <OverviewPage provider={new DemoDashboardDataProvider({ delayMs: 60 })} />
+      </MemoryRouter>
     );
     expect(screen.getByText("Loading workspace overview…")).toBeInTheDocument();
 
@@ -62,9 +69,11 @@ describe("OverviewPage data states and interactions", () => {
 
   it("renders empty state when workspace has no experiments or runs", async () => {
     render(
-      <OverviewPage
-        provider={new DemoDashboardDataProvider({ snapshot: EMPTY_SNAPSHOT })}
-      />
+      <MemoryRouter>
+        <OverviewPage
+          provider={new DemoDashboardDataProvider({ snapshot: EMPTY_SNAPSHOT })}
+        />
+      </MemoryRouter>
     );
 
     await waitFor(() => {
@@ -76,13 +85,15 @@ describe("OverviewPage data states and interactions", () => {
 
   it("renders error state with retry action when provider fails", async () => {
     render(
-      <OverviewPage
-        provider={
-          new DemoDashboardDataProvider({
-            simulateError: "Simulated local store failure",
-          })
-        }
-      />
+      <MemoryRouter>
+        <OverviewPage
+          provider={
+            new DemoDashboardDataProvider({
+              simulateError: "Simulated local store failure",
+            })
+          }
+        />
+      </MemoryRouter>
     );
 
     await waitFor(() => {

@@ -1,11 +1,23 @@
 import type {
   CheckpointIntegrityStatus,
+  MetricPoint,
   MetricSeries,
   RunStatus,
   StorageHealthStatus,
 } from "@runvault/ui";
 
 export type StorageProviderKind = "local" | "gdrive" | "s3" | "gcs";
+
+export type ParameterValue =
+  | string
+  | number
+  | boolean
+  | null
+  | readonly ParameterValue[]
+  | { readonly [key: string]: ParameterValue };
+
+export const MAX_COMPARISON_RUNS = 4 as const;
+export const MIN_COMPARISON_RUNS = 2 as const;
 
 export interface ExperimentSummary {
   readonly id: string;
@@ -17,6 +29,23 @@ export interface ExperimentSummary {
   readonly bestMetricValue: number;
   readonly lastActivityIso: string;
   readonly tags: readonly string[];
+}
+
+export interface ExperimentDirectoryItem {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string | null;
+  readonly createdAtIso: string;
+  readonly updatedAtIso: string;
+  readonly tags: Readonly<Record<string, string>>;
+  readonly totalRuns: number;
+  readonly activeRuns: number;
+  readonly finishedRuns: number;
+  readonly failedRuns: number;
+  readonly terminatedRuns: number;
+  readonly latestActivityIso: string;
+  readonly bestMetricName: string | null;
+  readonly bestMetricValue: number | null;
 }
 
 export interface RunSummary {
@@ -36,6 +65,65 @@ export interface RunSummary {
   readonly recoveredFromFallback: boolean;
   readonly storageProvider: StorageProviderKind;
   readonly startedAtIso: string;
+}
+
+/**
+ * Full run inspection record aligned with runvault/core/domain.py Run, Parameter,
+ * Metric, and Tag models.
+ */
+export interface RunDetail {
+  readonly id: string;
+  readonly experimentId: string;
+  readonly experimentName: string;
+  readonly name: string | null;
+  readonly status: RunStatus;
+  readonly startTimeIso: string | null;
+  readonly endTimeIso: string | null;
+  readonly durationSeconds: number | null;
+  readonly createdAtIso: string;
+  readonly errorType: string | null;
+  readonly errorMessage: string | null;
+  readonly errorTraceback: string | null;
+  readonly params: Readonly<Record<string, ParameterValue>>;
+  readonly tags: Readonly<Record<string, string>>;
+  readonly metrics: Readonly<Record<string, readonly MetricPoint[]>>;
+  readonly checkpointCount: number;
+  readonly storageProvider: StorageProviderKind;
+  readonly recoveredFromFallback: boolean;
+}
+
+export interface ExperimentDetailData {
+  readonly experiment: ExperimentDirectoryItem;
+  readonly runs: readonly RunDetail[];
+}
+
+export interface MetricStats {
+  readonly count: number;
+  readonly latest: number;
+  readonly latestStep: number;
+  readonly min: number;
+  readonly max: number;
+  readonly mean: number;
+}
+
+export interface ParameterDiffRow {
+  readonly name: string;
+  readonly valuesByRunId: Readonly<Record<string, ParameterValue | undefined>>;
+  readonly hasDifference: boolean;
+  readonly hasMissing: boolean;
+}
+
+export interface TagDiffRow {
+  readonly key: string;
+  readonly valuesByRunId: Readonly<Record<string, string | undefined>>;
+  readonly hasDifference: boolean;
+  readonly hasMissing: boolean;
+}
+
+export interface MetricComparisonRow {
+  readonly name: string;
+  readonly statsByRunId: Readonly<Record<string, MetricStats | undefined>>;
+  readonly hasMissing: boolean;
 }
 
 export interface CheckpointSummary {

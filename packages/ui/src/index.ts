@@ -22,6 +22,11 @@ export {
 
 export { Badge, type BadgeProps, type BadgeVariant } from "./components/Badge";
 export {
+  Breadcrumbs,
+  type BreadcrumbItem,
+  type BreadcrumbsProps,
+} from "./components/Breadcrumbs";
+export {
   Button,
   type ButtonProps,
   type ButtonSize,
@@ -85,6 +90,7 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  type SortDirection,
   type TableBodyProps,
   type TableCellProps,
   type TableHeaderProps,
