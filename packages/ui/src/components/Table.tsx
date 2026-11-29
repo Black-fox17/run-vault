@@ -17,7 +17,7 @@ export function Table({
   ...rest
 }: TableProps) {
   return (
-    <div className={cn("w-full overflow-x-auto", containerClassName)}>
+    <div className={cn("w-full max-w-full overflow-x-auto", containerClassName)}>
       <table
         className={cn("w-full border-collapse text-left text-xs", className)}
         {...rest}

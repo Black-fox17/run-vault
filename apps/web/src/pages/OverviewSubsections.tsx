@@ -172,9 +172,9 @@ export function StorageStatusPanel({
         {providers.map((provider) => (
           <div
             key={provider.id}
-            className="rounded-md border border-rv-border bg-rv-surface-subtle/50 p-3"
+            className="min-w-0 rounded-md border border-rv-border bg-rv-surface-subtle/50 p-3"
           >
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 {provider.kind === "gdrive" ? (
                   <Cloud

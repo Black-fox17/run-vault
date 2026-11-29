@@ -22,7 +22,7 @@ describe("RunVault Dashboard routing and responsive shell", () => {
     await waitFor(() => {
       expect(screen.getByText("Total Experiments")).toBeInTheDocument();
     });
-    expect(screen.getByText("Demo Workspace")).toBeInTheDocument();
+    expect(screen.getByText(/Demo Workspace/i)).toBeInTheDocument();
 
     // Navigate to Experiments
     await user.click(screen.getAllByRole("link", { name: "Experiments" })[0]!);

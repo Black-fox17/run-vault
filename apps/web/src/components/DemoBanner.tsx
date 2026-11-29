@@ -6,16 +6,16 @@ export function DemoBanner() {
     <div
       role="note"
       aria-label="Demo mode notice"
-      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rv-warning-border bg-rv-warning-subtle/70 px-3.5 py-2 text-xs text-rv-fg"
+      className="flex flex-col gap-2 rounded-lg border border-rv-warning-border bg-rv-warning-subtle/70 px-3.5 py-2.5 text-xs text-rv-fg sm:flex-row sm:items-center sm:justify-between"
     >
-      <div className="flex items-center gap-2">
-        <Info className="h-3.5 w-3.5 shrink-0 text-rv-warning" aria-hidden="true" />
-        <span className="font-medium">Demo Workspace</span>
-        <span className="text-rv-fg-secondary">
+      <div className="flex items-start gap-2 min-w-0">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rv-warning" aria-hidden="true" />
+        <p className="min-w-0 leading-relaxed text-rv-fg-secondary">
+          <span className="font-medium text-rv-fg">Demo Workspace:</span>{" "}
           Showing representative local &amp; Google Drive ML training fixtures. No hosted API or live account is connected.
-        </span>
+        </p>
       </div>
-      <Badge variant="warning" mono>
+      <Badge variant="warning" mono className="self-start sm:self-center shrink-0">
         DEMO DATA
       </Badge>
     </div>

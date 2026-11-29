@@ -39,7 +39,7 @@ export interface PageContainerProps {
 
 export function PageContainer({ children }: PageContainerProps) {
   return (
-    <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-5 p-4 sm:p-6">
+    <div className="mx-auto flex w-full min-w-0 max-w-[1400px] flex-col gap-5 p-4 sm:p-6">
       {children}
     </div>
   );

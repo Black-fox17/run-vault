@@ -14,7 +14,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "min-w-0 rounded-lg border border-rv-border bg-rv-surface text-rv-fg shadow-[var(--rv-shadow-sm)]",
+        "min-w-0 max-w-full rounded-lg border border-rv-border bg-rv-surface text-rv-fg shadow-[var(--rv-shadow-sm)]",
         padding === "sm" && "p-3",
         padding === "md" && "p-4",
         className
@@ -32,7 +32,7 @@ export function CardHeader({ className, children, ...rest }: CardHeaderProps) {
   return (
     <div
       className={cn(
-        "flex items-start justify-between gap-3 border-b border-rv-border px-4 py-3",
+        "flex flex-wrap items-start justify-between gap-3 border-b border-rv-border px-4 py-3",
         className
       )}
       {...rest}
