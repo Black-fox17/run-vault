@@ -2,34 +2,104 @@
  * @runvault/ui - Reusable component library for RunVault dashboards and notebook extensions.
  */
 
-export const UI_PACKAGE_VERSION = "0.1.0" as const;
+export { cn } from "./lib/cn";
+export { computeNiceTicks, downsampleMetricPoints } from "./lib/downsample";
 
-export type RunStatus =
-  | "initializing"
-  | "running"
-  | "completed"
-  | "failed"
-  | "aborted";
+export {
+  formatRunStatusLabel,
+  isActiveRunStatus,
+  isTerminalRunStatus,
+  THEME_TOKENS,
+  UI_PACKAGE_VERSION,
+  type CheckpointIntegrityStatus,
+  type MetricPoint,
+  type MetricSeries,
+  type ResolvedTheme,
+  type RunStatus,
+  type StorageHealthStatus,
+  type ThemeMode,
+} from "./tokens/theme";
 
-export interface StatusBadgeProps {
-  status: RunStatus;
-  label?: string;
-}
-
-export interface MetricPoint {
-  readonly step: number;
-  readonly value: number;
-  readonly timestamp: number;
-}
-
-export const THEME_TOKENS = {
-  colors: {
-    status: {
-      initializing: "#64748b",
-      running: "#2563eb",
-      completed: "#16a34a",
-      failed: "#dc2626",
-      aborted: "#d97706",
-    },
-  },
-} as const;
+export { Badge, type BadgeProps, type BadgeVariant } from "./components/Badge";
+export {
+  Button,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+} from "./components/Button";
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  type CardContentProps,
+  type CardDescriptionProps,
+  type CardFooterProps,
+  type CardHeaderProps,
+  type CardProps,
+  type CardTitleProps,
+} from "./components/Card";
+export { Dialog, type DialogProps } from "./components/Dialog";
+export {
+  DropdownMenu,
+  type DropdownMenuItem,
+  type DropdownMenuProps,
+} from "./components/DropdownMenu";
+export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
+export {
+  Input,
+  Label,
+  Select,
+  type InputProps,
+  type LabelProps,
+  type SelectOption,
+  type SelectProps,
+} from "./components/Input";
+export {
+  LoadingState,
+  Skeleton,
+  type LoadingStateProps,
+  type SkeletonProps,
+} from "./components/LoadingState";
+export {
+  MetricCard,
+  type MetricCardProps,
+  type MetricTrend,
+} from "./components/MetricCard";
+export { MetricChart, type MetricChartProps } from "./components/MetricChart";
+export { NavItem, type NavItemProps } from "./components/NavItem";
+export {
+  CheckpointStatusBadge,
+  StatusBadge,
+  StorageStatusBadge,
+  type CheckpointStatusBadgeProps,
+  type StatusBadgeProps,
+  type StorageStatusBadgeProps,
+} from "./components/StatusBadge";
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  type TableBodyProps,
+  type TableCellProps,
+  type TableHeaderProps,
+  type TableHeadProps,
+  type TableProps,
+  type TableRowProps,
+} from "./components/Table";
+export {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  type TabsContentProps,
+  type TabsListProps,
+  type TabsProps,
+  type TabsTriggerProps,
+} from "./components/Tabs";
+export { Tooltip, type TooltipProps } from "./components/Tooltip";

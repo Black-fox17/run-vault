@@ -1,0 +1,152 @@
+/* RunVault Design Tokens — Light & Dark semantic variables + Tailwind v4 theme mapping */
+
+:root {
+  --rv-bg: #fafafa;
+  --rv-surface: #ffffff;
+  --rv-surface-subtle: #f4f4f5;
+  --rv-surface-hover: #f4f4f5;
+  --rv-border: #e4e4e7;
+  --rv-border-strong: #d4d4d8;
+
+  --rv-fg: #09090b;
+  --rv-fg-secondary: #3f3f46;
+  --rv-fg-muted: #71717a;
+
+  --rv-accent: #18181b;
+  --rv-accent-fg: #fafafa;
+  --rv-accent-hover: #27272a;
+  --rv-ring: #2563eb;
+
+  --rv-info: #2563eb;
+  --rv-info-subtle: #eff6ff;
+  --rv-info-border: #bfdbfe;
+
+  --rv-success: #15803d;
+  --rv-success-subtle: #f0fdf4;
+  --rv-success-border: #bbf7d0;
+
+  --rv-warning: #b45309;
+  --rv-warning-subtle: #fffbeb;
+  --rv-warning-border: #fde68a;
+
+  --rv-danger: #dc2626;
+  --rv-danger-subtle: #fef2f2;
+  --rv-danger-border: #fecaca;
+
+  --rv-neutral: #52525b;
+  --rv-neutral-subtle: #f4f4f5;
+  --rv-neutral-border: #e4e4e7;
+
+  --rv-chart-grid: #e4e4e7;
+  --rv-chart-axis: #71717a;
+
+  --rv-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --rv-shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+
+  --rv-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --rv-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --rv-bg: #09090b;
+  --rv-surface: #111113;
+  --rv-surface-subtle: #18181b;
+  --rv-surface-hover: #27272a;
+  --rv-border: #27272a;
+  --rv-border-strong: #3f3f46;
+
+  --rv-fg: #fafafa;
+  --rv-fg-secondary: #d4d4d8;
+  --rv-fg-muted: #a1a1aa;
+
+  --rv-accent: #fafafa;
+  --rv-accent-fg: #09090b;
+  --rv-accent-hover: #e4e4e7;
+  --rv-ring: #3b82f6;
+
+  --rv-info: #60a5fa;
+  --rv-info-subtle: #172554;
+  --rv-info-border: #1e3a8a;
+
+  --rv-success: #4ade80;
+  --rv-success-subtle: #052e16;
+  --rv-success-border: #14532d;
+
+  --rv-warning: #fbbf24;
+  --rv-warning-subtle: #451a03;
+  --rv-warning-border: #78350f;
+
+  --rv-danger: #f87171;
+  --rv-danger-subtle: #450a0a;
+  --rv-danger-border: #7f1d1d;
+
+  --rv-neutral: #a1a1aa;
+  --rv-neutral-subtle: #18181b;
+  --rv-neutral-border: #27272a;
+
+  --rv-chart-grid: #27272a;
+  --rv-chart-axis: #a1a1aa;
+
+  --rv-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --rv-shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.45);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-rv-bg: var(--rv-bg);
+  --color-rv-surface: var(--rv-surface);
+  --color-rv-surface-subtle: var(--rv-surface-subtle);
+  --color-rv-surface-hover: var(--rv-surface-hover);
+  --color-rv-border: var(--rv-border);
+  --color-rv-border-strong: var(--rv-border-strong);
+
+  --color-rv-fg: var(--rv-fg);
+  --color-rv-fg-secondary: var(--rv-fg-secondary);
+  --color-rv-fg-muted: var(--rv-fg-muted);
+
+  --color-rv-accent: var(--rv-accent);
+  --color-rv-accent-fg: var(--rv-accent-fg);
+  --color-rv-accent-hover: var(--rv-accent-hover);
+  --color-rv-ring: var(--rv-ring);
+
+  --color-rv-info: var(--rv-info);
+  --color-rv-info-subtle: var(--rv-info-subtle);
+  --color-rv-info-border: var(--rv-info-border);
+
+  --color-rv-success: var(--rv-success);
+  --color-rv-success-subtle: var(--rv-success-subtle);
+  --color-rv-success-border: var(--rv-success-border);
+
+  --color-rv-warning: var(--rv-warning);
+  --color-rv-warning-subtle: var(--rv-warning-subtle);
+  --color-rv-warning-border: var(--rv-warning-border);
+
+  --color-rv-danger: var(--rv-danger);
+  --color-rv-danger-subtle: var(--rv-danger-subtle);
+  --color-rv-danger-border: var(--rv-danger-border);
+
+  --color-rv-neutral: var(--rv-neutral);
+  --color-rv-neutral-subtle: var(--rv-neutral-subtle);
+  --color-rv-neutral-border: var(--rv-neutral-border);
+
+  --font-sans: var(--rv-font-sans);
+  --font-mono: var(--rv-font-mono);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--rv-bg);
+    color: var(--rv-fg);
+    font-family: var(--rv-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .rv-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

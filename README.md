@@ -484,7 +484,7 @@ git clone https://github.com/Black-fox17/run-vault.git
 cd run-vault
 
 # Create virtual environment and install in editable mode with development dependencies
-uv venv --python 3.11
+uv venv --python 3.11   
 source .venv/bin/activate
 uv pip install -e ".[dev]"
 ```
