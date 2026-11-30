@@ -74,4 +74,31 @@ describe("RunComparisonPage", () => {
       screen.getByText("Select at least 2 runs to compare")
     ).toBeInTheDocument();
   });
+
+  it("rejects invalid and cross-experiment run IDs in URL and enforces the 4-run comparison limit", async () => {
+    renderAt(
+      "/experiments/exp-cifar10-resnet/compare?runs=run-9f4a21,run-6d2e09,run-5c8b14,run-3b7e50,run-7c1b84"
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Limit of 4 runs reached/i)
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText(/Selection capped at 4 runs/i)).toBeInTheDocument();
+    expect(screen.getByText("4/4 selected")).toBeInTheDocument();
+  });
+
+  it("surfaces a clear notice when comparison URL contains unknown or foreign-experiment run IDs", async () => {
+    renderAt(
+      "/experiments/exp-cifar10-resnet/compare?runs=run-9f4a21,run-6d2e09,run-7c1b84,run-fake"
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Ignored unavailable run IDs:/i)
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText(/run-7c1b84, run-fake/)).toBeInTheDocument();
+  });
 });

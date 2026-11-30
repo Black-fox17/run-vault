@@ -32,7 +32,10 @@ export function computeMetricStats(
     if (pt.value < min) min = pt.value;
     if (pt.value > max) max = pt.value;
     sum += pt.value;
-    if (pt.step >= latestPoint.step) {
+    if (
+      pt.step > latestPoint.step ||
+      (pt.step === latestPoint.step && pt.timestamp >= latestPoint.timestamp)
+    ) {
       latestPoint = pt;
     }
   }

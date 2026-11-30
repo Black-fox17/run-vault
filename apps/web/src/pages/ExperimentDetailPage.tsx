@@ -313,13 +313,17 @@ export function ExperimentDetailPage({ provider }: ExperimentDetailPageProps) {
           icon={<CheckCircle2 className="h-4 w-4" />}
         />
         <MetricCard
-          label="Best Metric"
+          label={
+            experiment.featuredMetricDirection
+              ? `Objective (${experiment.featuredMetricDirection}, Demo)`
+              : "Featured Metric"
+          }
           value={
-            experiment.bestMetricValue !== null
-              ? formatMetricNumber(experiment.bestMetricValue)
+            experiment.featuredMetricValue !== null
+              ? formatMetricNumber(experiment.featuredMetricValue)
               : "—"
           }
-          subtitle={experiment.bestMetricName ?? "No scalar metrics logged"}
+          subtitle={experiment.featuredMetricName ?? "No scalar metrics logged"}
           icon={<FlaskConical className="h-4 w-4" />}
         />
       </section>
@@ -430,7 +434,7 @@ export function ExperimentDetailPage({ provider }: ExperimentDetailPageProps) {
                 const isSelected = selectedRunIds.includes(run.id);
                 const disabled = !isSelected && atLimit;
                 const latestStep = getRunLatestStep(run);
-                const primaryMetricKey = experiment.bestMetricName;
+                const primaryMetricKey = experiment.featuredMetricName;
                 const primaryStats =
                   primaryMetricKey && run.metrics[primaryMetricKey]
                     ? computeMetricStats(run.metrics[primaryMetricKey])

@@ -69,9 +69,9 @@ export function RunComparisonOverviewTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Attribute</TableHead>
+            <TableHead className="min-w-28">Attribute</TableHead>
             {runs.map((run, idx) => (
-              <TableHead key={run.id}>
+              <TableHead key={run.id} className="min-w-36">
                 <RunColumnHeader run={run} index={idx} />
               </TableHead>
             ))}
@@ -216,9 +216,10 @@ export function ParameterComparisonCard({
                     <TableCell
                       key={run.id}
                       mono
-                      className={
+                      className={cn(
+                        "max-w-[220px] whitespace-normal break-words",
                         isMissing ? "text-rv-fg-muted italic" : "text-rv-fg"
-                      }
+                      )}
                     >
                       {isMissing ? "—" : formatParameterValue(val)}
                     </TableCell>

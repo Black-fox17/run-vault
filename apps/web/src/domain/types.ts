@@ -31,6 +31,8 @@ export interface ExperimentSummary {
   readonly tags: readonly string[];
 }
 
+export type MetricOptimizationDirection = "min" | "max";
+
 export interface ExperimentDirectoryItem {
   readonly id: string;
   readonly name: string;
@@ -44,8 +46,9 @@ export interface ExperimentDirectoryItem {
   readonly failedRuns: number;
   readonly terminatedRuns: number;
   readonly latestActivityIso: string;
-  readonly bestMetricName: string | null;
-  readonly bestMetricValue: number | null;
+  readonly featuredMetricName: string | null;
+  readonly featuredMetricValue: number | null;
+  readonly featuredMetricDirection: MetricOptimizationDirection | null;
 }
 
 export interface RunSummary {

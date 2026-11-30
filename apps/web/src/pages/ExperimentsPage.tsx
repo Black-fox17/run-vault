@@ -212,7 +212,7 @@ export function ExperimentsPage({ provider }: ExperimentsPageProps) {
                   <TableHead align="right">Active</TableHead>
                   <TableHead align="right">Finished</TableHead>
                   <TableHead align="right">Failed</TableHead>
-                  <TableHead align="right">Best Metric</TableHead>
+                  <TableHead align="right">Objective Metric (Demo)</TableHead>
                   <TableHead
                     sortDirection={getSortDirection("createdAt")}
                     onSort={() => handleColumnSort("createdAt")}
@@ -270,13 +270,18 @@ export function ExperimentsPage({ provider }: ExperimentsPageProps) {
                       )}
                     </TableCell>
                     <TableCell mono align="right">
-                      {exp.bestMetricName && exp.bestMetricValue !== null ? (
+                      {exp.featuredMetricName &&
+                      exp.featuredMetricValue !== null ? (
                         <span>
                           <span className="text-rv-fg-muted">
-                            {exp.bestMetricName}:{" "}
+                            {exp.featuredMetricName}
+                            {exp.featuredMetricDirection
+                              ? ` (${exp.featuredMetricDirection})`
+                              : ""}
+                            :{" "}
                           </span>
                           <span className="font-medium text-rv-fg">
-                            {formatMetricNumber(exp.bestMetricValue)}
+                            {formatMetricNumber(exp.featuredMetricValue)}
                           </span>
                         </span>
                       ) : (

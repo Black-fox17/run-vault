@@ -62,14 +62,17 @@ export function RunComparisonPage({ provider }: RunComparisonPageProps) {
     deps: [provider, experimentId],
   });
 
-  const requestedIds = useMemo(() => {
+  const parsedUrlIds = useMemo(() => {
     const raw = searchParams.get("runs") ?? "";
     const parsed = raw
       .split(",")
       .map((s) => s.trim())
       .filter((s) => s.length > 0);
-    return Array.from(new Set(parsed)).slice(0, MAX_COMPARISON_RUNS);
+    return Array.from(new Set(parsed));
   }, [searchParams]);
+
+  const requestedIds = parsedUrlIds.slice(0, MAX_COMPARISON_RUNS);
+  const droppedForLimit = parsedUrlIds.slice(MAX_COMPARISON_RUNS);
 
   const [selectedMetric, setSelectedMetric] = useState<string>("");
 
@@ -143,6 +146,7 @@ export function RunComparisonPage({ provider }: RunComparisonPageProps) {
   const selectedRuns = requestedIds
     .map((id) => runMap.get(id))
     .filter((r): r is NonNullable<typeof r> => r !== undefined);
+  const invalidOrForeignIds = requestedIds.filter((id) => !runMap.has(id));
 
   const availableToAdd = allExperimentRuns.filter(
     (r) => !selectedRuns.some((s) => s.id === r.id)
@@ -204,6 +208,32 @@ export function RunComparisonPage({ provider }: RunComparisonPageProps) {
       />
 
       <DemoBanner />
+
+      {(invalidOrForeignIds.length > 0 || droppedForLimit.length > 0) && (
+        <div
+          role="status"
+          className="flex flex-col gap-1 rounded-lg border border-rv-warning-border bg-rv-warning-subtle/60 px-3.5 py-2.5 text-xs text-rv-fg-secondary"
+        >
+          {invalidOrForeignIds.length > 0 && (
+            <div>
+              <span className="font-medium text-rv-fg">
+                Ignored unavailable run IDs:
+              </span>{" "}
+              <span className="font-mono">{invalidOrForeignIds.join(", ")}</span>{" "}
+              (comparisons are scoped to runs in{" "}
+              <span className="font-mono">{experiment.name}</span>).
+            </div>
+          )}
+          {droppedForLimit.length > 0 && (
+            <div>
+              <span className="font-medium text-rv-fg">
+                Selection capped at {MAX_COMPARISON_RUNS} runs:
+              </span>{" "}
+              omitted <span className="font-mono">{droppedForLimit.join(", ")}</span>.
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Active selection bar */}
       <Card padding="sm">
@@ -314,7 +344,7 @@ export function RunComparisonPage({ provider }: RunComparisonPageProps) {
               <div>
                 <CardTitle>Metric History Comparison</CardTitle>
                 <CardDescription>
-                  Step-aligned comparison across selected runs
+                  Native step/value observations overlaid per run (no interpolation across missing steps)
                 </CardDescription>
               </div>
               {allMetricNames.length > 0 && (

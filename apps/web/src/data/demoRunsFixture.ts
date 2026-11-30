@@ -210,6 +210,49 @@ export const DEMO_RUN_DETAILS: readonly RunDetail[] = [
     recoveredFromFallback: false,
   },
   {
+    id: "run-3b7e50",
+    experimentId: "exp-cifar10-resnet",
+    experimentName: "cifar10-resnet50",
+    name: "resnet50-adamw-lr1e4",
+    status: "finished",
+    startTimeIso: "2026-11-28T16:10:00Z",
+    endTimeIso: "2026-11-28T17:04:30Z",
+    durationSeconds: 3270,
+    createdAtIso: "2026-11-28T16:09:50Z",
+    errorType: null,
+    errorMessage: null,
+    errorTraceback: null,
+    params: {
+      architecture: "resnet50",
+      optimizer: "adamw",
+      learning_rate: 0.0001,
+      batch_size: 128,
+      weight_decay: 0.0005,
+      scheduler: "cosine",
+      mixed_precision: true,
+      warmup_steps: 200,
+    },
+    tags: {
+      dataset: "cifar10",
+      gpu: "a100-40gb",
+      storage: "local",
+    },
+    metrics: {
+      train_loss: makeSeries(31, 100, (_s, i) =>
+        Math.max(0.22, 1.7 * Math.exp(-i / 16) + 0.21)
+      ),
+      val_loss: makeSeries(31, 100, (_s, i) =>
+        Math.max(0.29, 1.76 * Math.exp(-i / 18) + 0.28)
+      ),
+      val_acc: makeSeries(31, 100, (_s, i) =>
+        Math.min(0.93, 0.924 - 0.37 * Math.exp(-i / 14))
+      ),
+    },
+    checkpointCount: 6,
+    storageProvider: "local",
+    recoveredFromFallback: false,
+  },
+  {
     id: "run-7c1b84",
     experimentId: "exp-llama-qlora",
     experimentName: "llama3-8b-qlora-ft",
@@ -523,8 +566,10 @@ export function buildDemoExperimentDirectory(
       failedRuns,
       terminatedRuns,
       latestActivityIso,
-      bestMetricName: bestValue !== null ? seed.primaryMetric.name : null,
-      bestMetricValue: bestValue,
+      featuredMetricName: bestValue !== null ? seed.primaryMetric.name : null,
+      featuredMetricValue: bestValue,
+      featuredMetricDirection:
+        bestValue !== null ? seed.primaryMetric.mode : null,
     };
   });
 }

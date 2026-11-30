@@ -202,7 +202,7 @@ export function RunDetailPage({ provider }: RunDetailPageProps) {
           <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <dt className="text-rv-fg-muted">Run ID</dt>
-              <dd className="mt-0.5 font-mono font-medium text-rv-fg">
+              <dd className="mt-0.5 font-mono font-medium break-all text-rv-fg">
                 {run.id}
               </dd>
             </div>
@@ -305,7 +305,7 @@ export function RunDetailPage({ provider }: RunDetailPageProps) {
             )}
 
             {run.errorTraceback ? (
-              <pre className="max-h-72 overflow-x-auto rounded-md border border-rv-border bg-rv-surface-subtle p-3 font-mono text-[11px] leading-relaxed text-rv-fg-secondary">
+              <pre className="max-h-72 overflow-x-auto overflow-y-auto rounded-md border border-rv-border bg-rv-surface-subtle p-3 font-mono text-[11px] leading-relaxed text-rv-fg-secondary">
                 {run.errorTraceback}
               </pre>
             ) : (
@@ -356,7 +356,10 @@ export function RunDetailPage({ provider }: RunDetailPageProps) {
                     <TableCell mono className="font-medium text-rv-fg">
                       {name}
                     </TableCell>
-                    <TableCell mono className="text-rv-fg-secondary">
+                    <TableCell
+                      mono
+                      className="max-w-md whitespace-normal break-words text-rv-fg-secondary"
+                    >
                       {formatParameterValue(value)}
                     </TableCell>
                   </TableRow>

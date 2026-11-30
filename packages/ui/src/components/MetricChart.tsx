@@ -57,11 +57,18 @@ function defaultFormatStep(step: number): string {
   return String(step);
 }
 
-function findNearestPoint(
+function findNearestPointInRange(
   points: readonly MetricPoint[],
   targetStep: number
 ): MetricPoint | undefined {
   if (points.length === 0) return undefined;
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (!first || !last) return undefined;
+  if (targetStep < first.step || targetStep > last.step) {
+    return undefined;
+  }
+
   let lo = 0;
   let hi = points.length - 1;
   while (lo < hi) {
@@ -123,7 +130,9 @@ export function MetricChart({
       const fallbackColor =
         THEME_TOKENS.colors.chart[idx % THEME_TOKENS.colors.chart.length] ??
         "#2563eb";
-      const sorted = [...item.points].sort((a, b) => a.step - b.step);
+      const sorted = [...item.points].sort(
+        (a, b) => a.step - b.step || a.timestamp - b.timestamp
+      );
       const downsampled = downsampleMetricPoints(sorted, maxPointsPerSeries);
       return {
         ...item,
@@ -235,7 +244,7 @@ export function MetricChart({
             label: s.label,
             color: s.color,
             unit: s.unit,
-            point: findNearestPoint(s.points, hover.step),
+            point: findNearestPointInRange(s.points, hover.step),
           }))
           .filter(
             (item): item is typeof item & { point: MetricPoint } =>
@@ -422,7 +431,7 @@ export function MetricChart({
             }}
           >
             <div className="mb-1 border-b border-rv-border pb-1 font-mono text-[11px] font-medium rv-tabular text-rv-fg-muted">
-              {xAxisLabel} {hoverReadouts[0]?.point.step.toLocaleString()}
+              {xAxisLabel} ~{hover.step.toLocaleString()}
             </div>
             <div className="space-y-1">
               {hoverReadouts.map((item) => (
@@ -440,6 +449,9 @@ export function MetricChart({
                   <span className="font-mono font-medium rv-tabular text-rv-fg">
                     {formatValue(item.point.value)}
                     {item.unit ? ` ${item.unit}` : ""}
+                    <span className="ml-1 text-[10px] font-normal text-rv-fg-muted">
+                      @{item.point.step.toLocaleString()}
+                    </span>
                   </span>
                 </div>
               ))}

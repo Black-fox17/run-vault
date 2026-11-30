@@ -23,6 +23,21 @@ describe("domain metric and comparison helpers", () => {
     expect(stats?.latest).toBeCloseTo(1.999, 6);
   });
 
+  it("handles empty histories and breaks duplicate-step ties by timestamp like the Python SDK", () => {
+    expect(computeMetricStats([])).toBeNull();
+
+    const duplicateStepPoints = [
+      { step: 100, value: 0.42, timestamp: 5000 },
+      { step: 100, value: 0.85, timestamp: 1000 },
+    ];
+    const stats = computeMetricStats(duplicateStepPoints);
+    expect(stats?.latestStep).toBe(100);
+    expect(stats?.latest).toBe(0.42);
+    expect(stats?.min).toBe(0.42);
+    expect(stats?.max).toBe(0.85);
+    expect(stats?.count).toBe(2);
+  });
+
   it("identifies parameter differences and distinguishes missing parameters from zero", () => {
     const runA = DEMO_RUN_DETAILS.find((r) => r.id === "run-9f4a21")!;
     const runB = DEMO_RUN_DETAILS.find((r) => r.id === "run-6d2e09")!;
